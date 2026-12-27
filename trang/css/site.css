@@ -939,6 +939,10 @@ body{padding-bottom:0}
 .kh-chip{position:absolute;z-index:3;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--ke);border-radius:999px;padding:6px 12px 6px 6px;box-shadow:0 10px 24px rgba(17,18,20,.12);white-space:nowrap;line-height:1}
 .kh-chip svg{width:28px;height:28px;padding:5px;border-radius:50%;background:var(--do-nhat);color:var(--do);flex:none}
 .kh-chip b{font-size:13.5px;font-weight:800}
+.kh-bieu-tuong{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%;margin-bottom:14px}
+.kh-bieu-tuong .kh-chip{position:static;border-radius:999px;padding:6px 12px 6px 6px}
+.kh-bieu-tuong .kh-chip b{display:block}
+.kh-bieu-tuong .kh-chip::before{display:none}
 
 .kh-chip.c1{left:66%;top:3%}
 .kh-chip.c2{left:68%;top:16%}
@@ -964,6 +968,9 @@ body{padding-bottom:0}
   .kh-san i:nth-child(4){display:none}
 }
 @media (max-width:760px){
+  .kh-bieu-tuong{gap:5px;margin-bottom:10px}
+  .kh-bieu-tuong .kh-chip{padding:0}
+  .kh-bieu-tuong .kh-chip b{display:none}
   .kh-luoi{grid-template-columns:minmax(0,1fr) minmax(0,.72fr);gap:6px;padding-top:16px}
   .kh-chu{padding-bottom:18px}
   .kh-chu .nhan{font-size:11.5px;letter-spacing:.04em}
