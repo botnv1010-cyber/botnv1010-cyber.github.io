@@ -709,7 +709,8 @@
             (nhanTinCay(p) ? '<div class="ts-tc">' + nhanTinCay(p) + "</div>" : "") +
             '<div class="ts-nut"><a class="nut nut-vien nut-nho" href="' + url + '"><span class="ts-xem">Xem chi tiết</span><span class="ts-ngan">Chi tiết</span></a><a class="nut nut-do nut-nho" href="' + lk("dang-ky") + '" data-dk="tu-van" data-sp="' + p.id + '">Đăng ký</a></div></div></article>';
     }
-    function luoiSP(ds) { return '<div class="luoi-ts">' + ds.map(theSP).join("") + "</div>"; }
+    function hienTheSP(p) { return p.id !== "vess"; }
+    function luoiSP(ds) { return '<div class="luoi-ts">' + ds.filter(hienTheSP).map(theSP).join("") + "</div>"; }
     function theGP(n) {
         if (n.noiBat) {
             return '<a class="gp noi-bat" data-nghieng href="' + lk("gp-" + n.id) + '"><span class="stt">' + n.stt + '</span><span class="huy-hieu">Trọng tâm</span>' +
@@ -780,7 +781,7 @@
         spHien().filter(function (p) { return p.anh && p.bangGia && noiBat.indexOf(p) < 0; }).forEach(function (p) { noiBat.push(p); });
         spHien().forEach(function (p) { if (noiBat.indexOf(p) < 0)
             noiBat.push(p); });
-        noiBat = noiBat.slice(0, 8);
+        noiBat = noiBat.filter(hienTheSP).slice(0, 8);
         var duAn = ndLoai("du-an"), tin = ndLoai("tin-tuc");
         var chip = [["tin-hieu", "5G"], ["ai", "AI"], ["may", "Cloud"], ["cap", "Doanh nghiệp số"], ["toa-nha", "Chính quyền số"]];
         var h = '<section class="kns-hero"><canvas id="nen-cn" aria-hidden="true"></canvas><div class="khung kh-luoi">' +
@@ -1047,7 +1048,7 @@
         if (!o)
             return;
         var k = khongDau(locSP.tu.trim());
-        var ds = spHien().filter(function (p) {
+        var ds = spHien().filter(hienTheSP).filter(function (p) {
             if (locSP.nhom !== "tat-ca" && (p.nhom || []).indexOf(locSP.nhom) < 0)
                 return false;
             if (locSP.nhuCau && ((CDS.nhuCau || []).filter(function (n) { return n.id === locSP.nhuCau; })[0] || { sp: [] }).sp.indexOf(p.id) < 0)
