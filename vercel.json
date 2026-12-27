@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "bash cong-cu/dung-vercel.sh",
+  "outputDirectory": "_site",
+  "trailingSlash": true
+}

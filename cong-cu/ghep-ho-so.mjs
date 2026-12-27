@@ -38,9 +38,10 @@ if (!/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(v.email)) dung("Ema
 if (!v.diaBan || !v.donVi) dung("Thiếu địa bàn hoặc đơn vị.");
 if (v.diemNhan && !/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]{20,}\/exec$/.test(v.diemNhan)) dung("Địa chỉ máy chủ nhận đăng ký phải có dạng https://script.google.com/macros/s/.../exec");
 
-/* 3. Tên miền: tài khoản GitHub (kho tên <tài khoản>.github.io) hoặc tên miền riêng trong hồ sơ */
+/* 3. Tên miền: cấu hình triển khai, tên miền trong hồ sơ hoặc tài khoản GitHub */
 const chu_kho = (process.env.GITHUB_REPOSITORY_OWNER || "").toLowerCase(), kho = (process.env.GITHUB_REPOSITORY || "").split("/")[1] || "";
-let host = String(hs.tenMienRieng || "").trim().toLowerCase().replace(/^https?:\/\//, "").replace(/\/.*$/, "");
+const hostTrienKhai = process.env.SITE_HOST;
+let host = String(hostTrienKhai || hs.tenMienRieng || "").trim().toLowerCase().replace(/^https?:\/\//, "").replace(/\/.*$/, "");
 if (host && !/^([a-z0-9-]+\.)+[a-z]{2,}$/.test(host)) dung("Tên miền riêng chưa đúng: " + host);
 if (!host) {
   if (!chu_kho) dung("Không xác định được tài khoản GitHub.");
@@ -87,7 +88,7 @@ const di = d => { for (const t of fs.readdirSync(d)) { const a = path.join(d, t)
   if (/kns-ten-mien|kns-thay-the|kns-diem-nhan|KNSDIABAN|KNSDONVI|KNSBENKIEMSOAT|0909000001|0909000002/.test(s)) dung("Còn mã giữ chỗ trong " + path.relative(RA, a));
   if (s !== s0) { fs.writeFileSync(a, s); soTep++; } } };
 di(RA);
-if (hs.tenMienRieng) fs.writeFileSync(path.join(RA, "CNAME"), host + "\n");
+if (hs.tenMienRieng && !hostTrienKhai) fs.writeFileSync(path.join(RA, "CNAME"), host + "\n");
 fs.writeFileSync(path.join(RA, ".nojekyll"), "");
 console.log(`Đã ghép hồ sơ ${tep} vào ${soTep} tệp. Trang: ${tenMien}/ (${anh ? "có" : "không"} ảnh chân dung, ${v.diemNhan ? "có" : "chưa có"} máy chủ nhận đăng ký).`);
 ra("co", "1"); ra("host", host);

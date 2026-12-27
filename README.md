@@ -14,6 +14,19 @@ Chỉ thay điện thoại, email, Tammi, mã QR, ảnh, địa bàn của anh c
 5. Trong kho: **Add file** → **Upload files** → kéo tệp `ho-so-am.json` vào → **Commit changes**.
 6. Chờ 2–3 phút (thẻ **Actions**, dấu tích xanh là xong). Mở `https://tên-tài-khoản.github.io`.
 
+## Triển khai lên Vercel
+
+1. Trong Vercel, chọn **Add New → Project** và nhập kho GitHub này.
+2. Chọn **Other** nếu Vercel hỏi về framework và để **Root Directory** là thư mục gốc của kho. Tệp `vercel.json` đặt lệnh build và thư mục xuất `_site`.
+3. Giữ biến môi trường hệ thống của Vercel được bật và bấm **Deploy**. Bản dựng ưu tiên tên miền production do Vercel cấp để tạo liên kết chính thức và đóng dấu ảnh.
+4. Nếu dùng tên miền riêng, thêm tên miền trong **Settings → Domains**, đặt biến `SITE_HOST` thành tên miền đó (ví dụ `www.example.com`) rồi triển khai lại.
+
+Để chạy thử lệnh dựng trên máy có Node.js và Python 3:
+
+```sh
+SITE_HOST=www.example.com bash cong-cu/dung-vercel.sh
+```
+
 ## Sửa thông tin
 
 Điền lại phiếu, tải tệp `ho-so-am.json` mới lên đè tệp cũ. Trang tự dựng lại.
