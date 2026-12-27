@@ -98,7 +98,19 @@ window.CDS = window.CDS || {};
         { id: "an-toan", ten: "An toàn thông tin", bt: "khien", mo: "Giám sát an ninh mạng, bảo vệ máy trạm, máy chủ.", sp: ["vcs-ajiant", "soc247", "viettel-threat-intelligence"] },
         { id: "xgs-pon", ten: "XGS-PON và WiFi 7", bt: "wifi", mo: "Cáp quang thế hệ mới kèm thiết bị WiFi 7.", sp: ["internet-xgspon-wifi7"] },
         { id: "fttr", ten: "FTTR – cáp quang đến từng phòng", bt: "mang", mo: "Cáp quang kéo đến từng phòng thay cho cáp đồng.", sp: [] },
-        { id: "starlink", ten: "Internet vệ tinh", bt: "tin-hieu", mo: "Kết nối vùng xa, vùng khó kéo cáp.", sp: [], ghiChu: "Chưa có nguồn chính thức của Viettel về dịch vụ này trong danh mục. Chỉ tư vấn khi có xác nhận." }
+        {
+            id: "starlink",
+            ten: "Internet vệ tinh Starlink",
+            bt: "tin-hieu",
+            mo: "Kết nối Internet qua vệ tinh quỹ đạo thấp cho nơi khó kéo cáp. Thiết bị cần vị trí lắp đặt có tầm nhìn thoáng lên bầu trời.",
+            sp: [],
+            gia: {
+                mo: "Nhập địa chỉ lắp đặt để kiểm tra gói khả dụng, cước thuê bao và chi phí thiết bị.",
+                url: "https://www.starlink.com/vn/service-plans",
+                nhan: "Xem gói và giá trên Starlink"
+            },
+            ghiChu: "Website chưa xác minh được gói cước Internet vệ tinh do Viettel cung cấp. Liên kết giá dẫn đến nhà cung cấp Starlink."
+        }
     ];
     KNS.trangThaiCuaCN = function (cn, spTat) {
         if (cn.trangThai)

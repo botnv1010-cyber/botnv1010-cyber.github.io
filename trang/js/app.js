@@ -897,6 +897,7 @@
         return '<div class="luoi-cnm">' + (KNS.congNghe || []).slice(0, sl || 99).map(function (c) {
             var sp = (c.sp || []).map(spTheoId).filter(Boolean);
             return '<article class="the-cnm"><div class="hang"><span class="bt">' + bt(c.bt) + "</span><h3>" + esc(c.ten) + "</h3></div>" + ttCN(c) + "<p>" + esc(c.mo) + "</p>" +
+                (c.gia && httpsOk(c.gia.url) ? '<div class="gia-cn"><small>Gói cước và thiết bị</small><b>Giá theo địa chỉ</b><span>' + esc(c.gia.mo) + '</span><a class="lk" href="' + esc(c.gia.url) + '" target="_blank" rel="noopener">' + esc(c.gia.nhan) + '</a></div>' : "") +
                 (c.ghiChu ? '<p class="cn-ghi">' + esc(c.ghiChu) + "</p>" : "") +
                 (sp.length ? '<p class="cn-sp">' + sp.map(function (p) { return '<a class="lk" href="' + lk("sp-" + p.id) + '">' + esc(p.ten) + "</a>"; }).join("<br>") + "</p>" : "") + "</article>";
         }).join("") + "</div>";
