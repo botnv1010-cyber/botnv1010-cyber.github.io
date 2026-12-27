@@ -785,7 +785,7 @@
         var duAn = ndLoai("du-an"), tin = ndLoai("tin-tuc");
         var chip = [["tin-hieu", "5G"], ["ai", "AI"], ["may", "Cloud"], ["cap", "Doanh nghiệp số"], ["toa-nha", "Chính quyền số"]];
         var h = '<section class="kns-hero"><canvas id="nen-cn" aria-hidden="true"></canvas><div class="khung kh-luoi">' +
-            '<div class="kh-chu"><span class="nhan">' + esc(T.nhan) + "</span>" +
+            '<div class="kh-chu">' +
             ((T.tieuDeChinh || []).length ? '<h1 class="kh-loi-ich"><span>' + esc(theoAM(T.tieuDeChinh[0])) + "</span>" + esc(theoAM(T.tieuDeChinh[1] || "")) + "</h1>" : "<h1>" + esc(TH.ten || T.chinh[0]) + "<em>" + esc(T.chinh[1]) + "</em></h1>") +
             (T.khauHieu ? '<p class="kh-khau">' + esc(T.khauHieu) + "</p>" : "") +
             ((T.tieuDeChinh || []).length ? "" : '<p class="kh-mo">' + esc(T.moTaNgan || T.moTa) + "</p>") +
